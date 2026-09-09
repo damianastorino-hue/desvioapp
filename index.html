@@ -432,7 +432,6 @@ let filtroActivo = null;
 let searchQuery = ''; // búsqueda de texto activa // {campo: 'severidad'|'area'|'estado', valor: '...', label: '...'}
 let misDelegaciones = []; // delegaciones activas donde soy el delegado
 let yearActivo = new Date().getFullYear().toString().slice(-2); // '26', '27', etc
-let searchQuery = ''; // búsqueda activa
 let activeFilter = null; // { tipo: 'severidad'|'area'|'estado', valor: '...' }
 
 // ══════════════════════════════════════════════════════
@@ -510,6 +509,14 @@ function stopAutoRefresh() {
 function init() {
   hideLoading();
   document.getElementById('screen-login').classList.add('active');
+  // Embebida en la suite VADOCA: el email llega por parámetro y salta directo al PIN
+  try {
+    const email = new URLSearchParams(location.search).get('email');
+    if (email && email.includes('@')) {
+      document.getElementById('login-email').value = email;
+      goToPin();
+    }
+  } catch(e) {}
 }
 
 function showLoading(msg) {
@@ -637,10 +644,7 @@ function doLogout() {
 // ADMIN PANEL
 // ══════════════════════════════════════════════════════
 const ROLES_OPCIONES = ['operario','supervisor','jefe','gc','director','superusuario'];
-const ROL_CHIP = {
-  operario:'Operario', supervisor:'Supervisora QA', jefe:'Jefe Calidad',
-  gc:'GC', director:'Dirección', superusuario:'Admin'
-};
+// (definición duplicada de ROL_CHIP eliminada — vale la de arriba)
 
 function adminTab(tab) {
   document.querySelectorAll('[id^="atab-"]').forEach(t => t.classList.remove('active'));
